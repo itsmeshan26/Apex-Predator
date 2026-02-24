@@ -1,0 +1,152 @@
+/* ... existing styles ... */
+
+/* ========================================= */
+/* 1. NAVIGATION ARROWS (The "Active" Pointer) */
+/* ========================================= */
+
+.sim-nav-btn {
+    position: relative; /* Needed to anchor the arrow */
+    /* ... keep your existing settings ... */
+    border: none; border-radius: 14px; padding: 0.55rem 0.3rem;
+    background: rgba(255, 255, 255, 0.04); color: #c8d7ff; font-size: 0.7rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+    cursor: pointer; transition: 0.25s ease;
+}
+
+.sim-nav-btn.active {
+    background: linear-gradient(135deg, #23bcff, #2fffd8);
+    color: #021524; 
+    transform: translateY(-2px);
+    box-shadow: 0 0 14px rgba(0, 255, 200, 0.45);
+    z-index: 10; /* Keep on top */
+}
+
+/* THE ARROW (Triangle pointing right) */
+.sim-nav-btn.active::after {
+    content: "";
+    position: absolute;
+    right: -10px; /* Push it outside the button */
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0; 
+    height: 0; 
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 10px solid #2fffd8; /* Matches the button color */
+    filter: drop-shadow(0 0 4px rgba(0, 255, 200, 0.5));
+}
+
+/* ========================================= */
+/* 2. DROPDOWN ARROWS (Custom Chevron)       */
+/* ========================================= */
+
+.form-select.sim-input {
+    appearance: none; /* Remove default browser arrow */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    
+    /* Add Custom Cyan Arrow SVG */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2322caff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    padding-right: 2.5rem; /* Make room for the arrow */
+    cursor: pointer;
+}
+
+.form-select.sim-input:hover {
+    border-color: #22caff; /* Glow on hover */
+    background-color: #081a33; /* Slightly lighter background */
+}
+
+/* ... rest of your CSS ... */
+/* GLOBAL */
+.sim-body { min-height: 100vh; margin: 0; background: linear-gradient(135deg, #020611, #061327 45%, #030916 100%); color: #e7f0ff; font-family: system-ui, -apple-system, sans-serif; overflow-x: hidden; }
+::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: rgba(120, 180, 255, 0.5); border-radius: 999px; }
+
+/* HEADER */
+.sim-header { position: sticky; top: 0; z-index: 1000; padding: 1rem 1.5rem; background: linear-gradient(90deg, #06132a 0%, #071b3c 60%, #031226 100%); border-bottom: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55); }
+.sim-title { font-size: 1.4rem; letter-spacing: 0.08em; text-transform: uppercase; color: #f4fbff; }
+.sim-subtitle { color: #9fb3d0; font-size: 0.85rem; letter-spacing: 0.15em; }
+
+/* LAYOUT */
+.sim-main { padding: 1rem 1.5rem 2rem; }
+.sim-nav { width: 90px; padding: 0.8rem 0.4rem; background: linear-gradient(180deg, #13233f, #050b18); border-radius: 18px; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65); display: flex; flex-direction: column; gap: 0.5rem; }
+.sim-nav-btn { border: none; border-radius: 14px; padding: 0.55rem 0.3rem; background: rgba(255, 255, 255, 0.04); color: #c8d7ff; font-size: 0.7rem; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; cursor: pointer; transition: 0.25s ease; }
+.sim-nav-btn.active { background: linear-gradient(135deg, #23bcff, #2fffd8); color: #021524; transform: translateY(-2px); box-shadow: 0 0 14px rgba(0, 255, 200, 0.45); }
+.sim-nav-btn i { font-size: 1.25rem; }
+
+/* PREVIEW BOX */
+.sim-preview-box { position: relative; width: 100%; min-height: 520px; border-radius: 20px; overflow: hidden; margin-bottom: 1.2rem; background: radial-gradient(circle at 18% 10%, #2a62ff 0%, rgba(0,0,0,0) 55%), linear-gradient(135deg, #020716 0%, #020c1f 45%, #000812 100%); box-shadow: inset 0 0 120px rgba(0,0,0,0.65), 0 26px 60px rgba(0,0,0,0.85); }
+.sim-preview-title { position: absolute; top: 25px; left: 25px; z-index: 5; color: #f7fbff; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; display: flex; gap: 0.5rem; opacity: 0.9; }
+.sim-preview-title i { color: #ffdb6f; }
+
+/* BUTTONS */
+.sim-preview-actions { position: absolute; top: 20px; right: 20px; z-index: 100; display: flex; gap: 10px; }
+.preview-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); background: rgba(0,10,25,0.6); backdrop-filter: blur(5px); color: #eaf4ff; font-size: 0.78rem; cursor: pointer; transition: 0.15s ease; box-shadow: 0 10px 22px rgba(0,0,0,0.45); }
+.preview-btn:hover { background: rgba(0,20,40,0.8); border-color: rgba(53,226,255,0.55); }
+.preview-btn i { color: #35e2ff; }
+
+/* PANELS */
+.sim-control-card { margin: 0 auto; padding: 1.4rem 1.6rem; width: 100%; background: linear-gradient(145deg, #020915, #041225 40%, #07162b 100%); border-radius: 18px; border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85); }
+.sim-panel.hidden { display: none; }
+.sim-label { font-size: 0.9rem; color: #dce7ff; display: flex; align-items: center; gap: 0.45rem; }
+.sim-input { margin-top: 0.3rem; padding: 0.5rem 0.75rem; background: #051022; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; color: #e7f3ff; }
+.sim-input:focus { border-color: #22caff; box-shadow: 0 0 0 3px rgba(34, 202, 255, 0.25); }
+
+/* SPECS */
+.sim-spec-card { padding: 1rem; border-radius: 18px; background: linear-gradient(180deg, #041227, #020713); box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7); }
+.spec-row { margin-bottom: 1rem; }
+.spec-bar { height: 7px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+.spec-bar-fill { height: 100%; width: 0%; transition: width 0.3s ease; background: linear-gradient(90deg, #07e27b, #bdfb50); }
+.spec-pill { font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; font-weight: 600; text-transform: uppercase; }
+.pill-usage-default { background: #1c2533; color: #8fa3be; } .pill-usage-track { background: #003666; color: #4dabff; } .pill-usage-extreme { background: #2e003e; color: #e84dff; }
+.pill-risk-safe { background: #0d2918; color: #4caf50; } .pill-risk-spicy { background: #3e2a00; color: #ffca28; } .pill-risk-danger { background: #3e0b0b; color: #ff5252; }
+
+/* 2.5D RENDER */
+.sim-preview-2d { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; perspective: 1000px; overflow: hidden; }
+.engine-stage { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.engine-floor { position: absolute; left: 50%; top: 60%; transform: translateX(-50%) rotateX(60deg); width: 600px; height: 300px; background: radial-gradient(rgba(0,0,0,0.8), transparent 70%); filter: blur(20px); opacity: 0.6; z-index: 0; }
+.engine-iso { position: relative; left: 50%; top: 50%; width: 460px; height: 280px; transform: translate(-50%, -50%) rotateX(20deg) rotateY(var(--rotY, -25deg)); transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); z-index: 2; }
+.engine-iso.stress-shake { animation: engineShake 0.12s infinite; }
+@keyframes engineShake { 0% { margin: 0; } 25% { margin: 2px 1px 0 0; } 50% { margin: -1px -2px 0 0; } 75% { margin: -2px 1px 0 0; } }
+
+/* LAYERS */
+.engine-block { position: absolute; left: 40px; top: 80px; width: 400px; height: 140px; background: linear-gradient(160deg, #2b323c, #11141a); border-radius: 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), -10px 10px 20px rgba(0,0,0,0.5); }
+.block-vents { position: absolute; top: 20px; left: 20px; right: 20px; height: 40px; background: repeating-linear-gradient(90deg, transparent 0, transparent 15px, rgba(0,0,0,0.4) 15px, rgba(0,0,0,0.4) 18px); }
+.cylinders { position: absolute; top: -10px; left: 40px; display: flex; gap: 20px; transform: translateZ(5px); }
+.cyl-hole { width: 65px; height: 40px; background: radial-gradient(circle at 50% 30%, #000, #1a1a1a); border-radius: 50%; transform: rotateX(60deg); }
+.engine-head { position: absolute; left: 35px; top: 10px; width: 410px; height: 60px; background: linear-gradient(170deg, #3a424e, #1c2027); border-radius: 10px; transform: translateZ(60px); box-shadow: 0 15px 30px rgba(0,0,0,0.6); transition: transform 0.6s ease; }
+.engine-intake { position: absolute; right: -30px; top: 40px; width: 60px; height: 100px; background: #444; border-radius: 10px; transform: translateZ(30px) rotateY(90deg); }
+.engine-turbo { position: absolute; right: -50px; top: 80px; width: 70px; height: 70px; background: radial-gradient(circle, #888, #222); border-radius: 50%; border: 4px solid #555; transform: translateZ(40px); }
+
+/* PISTONS (The Fix) */
+.pistons { position: absolute; top: -40px; left: 52px; display: flex; gap: 42px; transform: translateZ(20px); pointer-events: none; }
+.piston { position: relative; width: 40px; height: 90px; transition: transform 0s; will-change: transform; transform: translateY(0); }
+.piston .cap { width: 40px; height: 25px; background: linear-gradient(to bottom, #f0f0f0, #999); border-radius: 50% 50% 5px 5px; box-shadow: 0 4px 5px rgba(0,0,0,0.5); border: 1px solid rgba(0,0,0,0.3); }
+.piston .rod { width: 14px; height: 65px; background: linear-gradient(to right, #222, #555, #222); margin: -2px auto 0; }
+.piston.active-stroke { transform: translateY(-16px) !important; }
+.engine-iso.is-exploded .piston { transition: transform 0.4s ease; }
+.engine-iso.is-exploded .engine-head { transform: translateZ(180px) translateY(-50px); }
+.engine-iso.is-exploded .pistons { transform: translateZ(80px) translateY(-20px); }
+.engine-iso.is-exploded .engine-turbo { transform: translateZ(40px) translateX(60px); }
+
+/* ADD THIS TO YOUR CSS FILE */
+
+/* Fix for Ghost Pistons: Ensure they are clipped inside the box */
+.sim-preview-box {
+    overflow: hidden !important; /* Force hiding anything outside the box */
+    z-index: 1;
+}
+
+/* Ensure pistons stay within the engine block layer */
+.pistons {
+    z-index: 5;
+    /* If the engine block moves, pistons must move with it. 
+       We ensure they are children of .engine-iso in HTML, which they are. */
+}
+
+/* Turbo Visibility */
+#visualTurbo {
+    transition: opacity 0.3s;
+}
